@@ -2,15 +2,14 @@
 # Instructions for use
 ```ts
 import { MarkdownIt, katexPlugin, addMhchem } from "md-it-katex-for-ng6";
-import unescape from 'lodash/unescape';
+import { unescape } from 'lodash';
 
 
-function unescapeFence(md: MarkdownIt) {
+function unescapeFence(md: any) {
   // All html is escaped in server side
   // here only fenced html is unescaped
   const defaultFence = md.renderer.rules.fence;
-  if (!defaultFence) return;
-  md.renderer.rules.fence = function (tokens, idx, opts, env, self) {
+  md.renderer.rules.fence = function (tokens: any, idx: any, opts: any, env: any, self: any) {
     const token = tokens[idx];
     token.content = unescape(token.content);
     const s: string = defaultFence(tokens, idx, opts, env, self);
@@ -40,5 +39,4 @@ export function render(content: string): string {
  - Use Node v22
  - `npm i`
  - `npm run build`
- - use [babel/markdown-it.js](babel/markdown-it.js) in angular 6 along with [babel/markdown-it.d.ts](babel/markdown-it.d.ts)
 

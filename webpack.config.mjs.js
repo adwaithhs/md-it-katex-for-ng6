@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default {
   entry: './src/markdown-it.ts',
   output: {
-    path: path.resolve(__dirname, 'babel'),
+    path: path.resolve(__dirname, 'dist'),
     filename: 'markdown-it.mjs',
     library: {
       type: 'module',

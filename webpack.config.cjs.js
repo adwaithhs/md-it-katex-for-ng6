@@ -3,7 +3,7 @@ const path = require('path');
 module.exports = {
   entry: './src/markdown-it.ts',
   output: {
-    path: path.resolve(__dirname, 'babel'),
+    path: path.resolve(__dirname, 'dist'),
     filename: 'markdown-it.cjs',
     libraryTarget: 'commonjs2',
   },
