@@ -1,0 +1,35 @@
+{
+  "name": "md-it-katex-for-ng6",
+  "version": "1.0.0",
+  "main": "babel/markdown-it.js",
+  "type": "module",
+  "module": "./babel/markdown-it.js",
+  "types": "./babel/markdown-it.d.ts",
+  "files": [
+    "babel/markdown-it.js",
+    "babel/markdown-it.d.ts"
+  ],
+  "scripts": {
+    "build:js": "node checkv.js && webpack",
+    "build:babel": "node checkv.js && babel dist --out-dir babel",
+    "build": "node checkv.js && npm run build:js && npm run build:babel"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.28.3",
+    "@babel/core": "^7.28.4",
+    "@babel/preset-env": "^7.28.3",
+    "@types/katex": "^0.16.7",
+    "@types/lodash": "^4.17.20",
+    "@types/markdown-it": "^14.1.2",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "webpack": "^5.102.0",
+    "webpack-cli": "^6.0.1",
+    "@vscode/markdown-it-katex": "^1.1.2",
+    "markdown-it": "14.1.0",
+    "lodash": "^4.17.21",
+    "katex": "^0.16.15"
+  },
+  "dependencies": {
+  }
+}

@@ -1,0 +1,1 @@
+export function addMhchem(katex: any): void;
