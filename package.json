@@ -1,6 +1,17 @@
 {
   "name": "md-it-katex-for-ng6",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "description": "MarkdownIt and Katex packed for Angular 6",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adwaithhs/md-it-katex-for-ng6.git"
+  },
+  "homepage": "https://github.com/adwaithhs/md-it-katex-for-ng6",
+  "author": {
+    "name": "Adwaith",
+    "email": "adwaithhs@gmail.com",
+    "url": "https://github.com/adwaith"
+  },
   "main": "babel/markdown-it.js",
   "type": "module",
   "module": "./babel/markdown-it.js",
