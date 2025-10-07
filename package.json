@@ -1,6 +1,6 @@
 {
   "name": "md-it-katex-for-ng6",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "MarkdownIt and Katex packed for Angular 6",
   "repository": {
     "type": "git",
@@ -12,10 +12,11 @@
     "email": "adwaithhs@gmail.com",
     "url": "https://github.com/adwaith"
   },
-  "main": "babel/markdown-it.cjs",
+  "main": "babel/markdown-it.js",
   "module": "./babel/markdown-it.mjs",
   "types": "./babel/markdown-it.d.ts",
   "files": [
+    "babel/markdown-it.js",
     "babel/markdown-it.cjs",
     "babel/markdown-it.mjs",
     "babel/markdown-it.d.ts"
@@ -28,9 +29,11 @@
     }
   },
   "scripts": {
+    "build:umd": "node checkv.js && webpack --config webpack.config.umd.js",
+    "build:babel": "node checkv.js && npm run build:umd && babel dist --out-dir babel",
     "build:cjs": "node checkv.js && webpack --config webpack.config.cjs.js",
     "build:mjs": "node checkv.js && webpack --config webpack.config.mjs.js",
-    "build": "node checkv.js && npm run build:cjs && npm run build:mjs"
+    "build": "node checkv.js && npm run build:cjs && npm run build:mjs && npm run build:babel"
   },
   "devDependencies": {
     "@babel/cli": "^7.28.3",
