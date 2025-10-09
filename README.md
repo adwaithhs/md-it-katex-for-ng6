@@ -17,6 +17,18 @@ function unescapeFence(md: any) {
   };
 }
 
+function unescapeLatexInput(katex: any) {
+  const defaultRenderToString: (latex: string, ...args: any[]) => string = katex.renderToString;
+  katex.renderToString = function (latex: string, ...args: any[]) {
+    latex = unescape(latex);
+    return defaultRenderToString(latex, ...args);
+  }
+
+  // we have modified the katex.renderToString
+  // use this func if you need the original
+  return defaultRenderToString;
+}
+
 const markdownIt = new MarkdownIt({ html: true, breaks: true });
 const { katex } = katexPlugin(markdownIt, {
   enableMathBlockInHtml: true,
@@ -24,6 +36,7 @@ const { katex } = katexPlugin(markdownIt, {
 });
 addMhchem(katex);
 unescapeFence(markdownIt);
+unescapeLatexInput(katex);
 
 export function render(content: string): string {
   const html: string = markdownIt.render(content
